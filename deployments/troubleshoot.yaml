@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: troubleshooting
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: troubleshooting
+  template:
+    metadata:
+      labels:
+        app: troubleshooting
+    spec:
+      containers:
+      - name: troubleshooting-busybox
+        image: curlimages/curl
+        command: ['sh', '-c', 'while true; echo "hello there"; do sleep 5; done']
+        ports:
+        - containerPort: 80
+          protocol: TCP

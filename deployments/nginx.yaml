@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: doc-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: doc-deployment
+  template:
+    metadata:
+      labels:
+        app: doc-deployment
+    spec:
+      containers:
+      - name: doc-deployment-container
+        image: nginx
+        ports:
+        - containerPort: 80
+          protocol: TCP
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-svc
+  namespace: default
+spec:
+  selector:
+    app: doc-deployment
+  ports:
+  - protocol: TCP
+    name: doc-port
+    port: 80
+    targetPort: 80
+  type: NodePort
